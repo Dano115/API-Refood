@@ -4,13 +4,11 @@ const passport = require('passport');
 const jwt = require('jsonwebtoken');
 const authCtrl = require('../controllers/auth.controller');
 
-// Login tradicional -> devuelve JWT
+
 router.post('/login', authCtrl.login);
 
-// Iniciar flujo OAuth con GitHub
 router.get('/github', passport.authenticate('github', { scope: ['user:email'], session: false }));
 
-// Callback de GitHub -> genera y devuelve nuestro JWT para usar en la API
 router.get('/github/callback',
     passport.authenticate('github', { failureRedirect: '/auth/error', session: false }),
     (req, res) => {
