@@ -12,7 +12,6 @@ async (accessToken, refreshToken, profile, done) => {
         const correo = profile.emails?.[0]?.value || `${profile.username}@github.com`;
         const nombre = profile.displayName || profile.username;
 
-        // Buscar si el usuario ya existe en la tabla 'usuarios'
         const [rows] = await db.query('SELECT * FROM usuarios WHERE Correo_Usuarios = ?', [correo]);
 
         if (rows.length > 0) {

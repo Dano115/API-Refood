@@ -1,5 +1,5 @@
 const db = require('../config/db');
-const bcrypt = requier('brcryptjs');
+const bcrypt = require('bcryptjs');
 
 exports.getAll = async (req, res) => {
     try {
